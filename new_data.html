@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>График глюкозы и прогноз</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      background: #f5f7fa;
+      font-family: sans-serif;
+    }
+    .wrapper {
+      width: 900px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    #predictionValue {
+      text-align: center;
+      margin: 10px 0 25px 0;
+      font-size: 20px;
+      font-weight: bold;
+      color: #d63333;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="wrapper">
+  <h2>Прогноз ARIMA-библиотеки</h2>
+
+  <div id="predictionValue">Загрузка прогноза...</div>
+
+  <canvas id="glucoseChart"></canvas>
+</div>
+<script>
+  const data = {
+    series: [6.9,7.1,7.2,6.4,8.2,11.7,11.7,8.6,7.2,9.2,7.1,6.4,5.4,5.8,7.3,8.1,10.3,8.6,5.1,4.7,5.5,4.7,6.8,6.7,7.3,6.7,6.2,5.3,5.4,6.7,7.6,7.8,8.6,7.3,7.8,7.8,5.4,6.1,5.7,5.6,4.9,5.1,5.6,5.4,3.7,5.4,5.9],
+    prediction:  6.9
+  };
+
+  const labels = data.series.map((_, i) => "T" + i);
+  labels.push("Прогноз");
+
+  const values = [...data.series, data.prediction];
+
+  document.getElementById("predictionValue").innerText =
+          "Прогноз на следующий шаг: " + data.prediction.toFixed(2);
+
+  const ctx = document.getElementById("glucoseChart").getContext("2d");
+  new Chart(ctx, {
+    type: "line",
+    data: {
+      labels: labels,
+      datasets: [{
+        label: "Глюкоза",
+        data: values,
+        borderWidth: 2,
+        pointRadius: 5,
+        pointBackgroundColor: values.map((v,i)=> i===values.length-1?"red":"blue"),
+        borderColor: "blue",
+        tension: 0.3
+      }]
+    },
+    options: {
+      scales: {
+        y: { beginAtZero: false }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>

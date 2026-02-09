@@ -1,16 +1,13 @@
 package margo.service;
 
 import lombok.RequiredArgsConstructor;
-import margo.analysis.arimax.ArModel;
 import margo.glucose.DirtyGlucoseData;
 import margo.glucose.GlucoseDto;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
